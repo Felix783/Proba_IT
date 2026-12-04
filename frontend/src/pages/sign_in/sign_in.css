@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+.signin-container {
+  height: 600px;
+  width: 600px; 
+  background-color: blue;
+  border-radius: 25px;
+}
+
+.title-wrapper {
+  color: white;
+  text-align: center;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  font-style: Bold;
+}
+
+.inputs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 35px;
+  font-family: Montserrat, sans-serif;
+}
+
+.botton-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  font-family: Montserrat, sans-serif;
+}
+
+.signin-button {
+  width: 60%;
+  height: 74px;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 1000;
+  border-radius: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+.Forgot-password-link {
+  text-align: center;
+  margin-top: 40px;
+  font-style: Bold;
+  color: white;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  
+}
+.Forgot-password-link a {
+  color: white;
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 40px;
+  font-style: Bold;
+  color: white;
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+}
+.signup-link a {
+  background: blue;
+  text-decoration: underline;
+}

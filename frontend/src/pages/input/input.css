@@ -3,7 +3,10 @@
   display: flex;
   justify-content: center;
   border-bottom: 2px solid white;
-
+  vertical-align: middle;
+  width: 80%;
+  font-family: Montserrat, sans-serif;
+  margin-inline: auto;
 }
 
 input {
@@ -16,11 +19,15 @@ input {
   color: white;
   font-size: 16px;
   cursor: text;
+  margin-top: 5px;
+  font-family: Montserrat, sans-serif;
 }
 
 img {
-  width: 20px;
+  width: 29px;
   height: 30px;
   margin-left: -40px;
   margin-top: 10px;
+  transform: translateY(-10px);
+
 }

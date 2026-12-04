@@ -7,11 +7,14 @@ export default function SignUpPage() {
                 <p>Pregatit sa devii influencer?</p>
             </div>
             <div className="inputs-list">
-                <InputPage />
-                <InputPage />
-                <InputPage />
-                <InputPage />
-                <InputPage />
+                <InputPage tip="text" holder="Full Name" />
+                <InputPage tip="email" holder="Email" />
+                <InputPage tip="telefon" holder="Phone Number" />
+                <InputPage tip="password" holder="Password" />
+                <InputPage tip="password" holder="Confirm Password" />
+            </div>
+            <div className="botton-wrapper">
+                <div className="signup-button">Sign Up</div>
             </div>
         </div>
     );

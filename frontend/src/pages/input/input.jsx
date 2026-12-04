@@ -1,11 +1,21 @@
 import "./input.css";
-import numeIcon from "../../../assets/person.png";
-export default function InputPage() {
+import personIcon from "../../../assets/person.png";
+import mailIcon from "../../../assets/mail.png";
+import phoneIcon from "../../../assets/phone.png";
+import lockIcon from "../../../assets/lock.png";
+
+const icons = {
+    text: personIcon,
+    email: mailIcon,
+    telefon: phoneIcon,
+    password: lockIcon,
+};
+
+export default function InputPage({ tip, holder }) {
     return (
         <div className="input-wrapper">
-            <img src={numeIcon} alt="Nume" />
-            <input type="text" placeholder="Full Name" />
-            
-            </div>
-    )
+            <img src={icons[tip]} alt={holder} />
+            <input type={tip} placeholder={holder} />
+        </div>
+    );
 }
