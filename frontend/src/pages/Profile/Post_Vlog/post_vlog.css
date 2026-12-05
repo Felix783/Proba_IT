@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+.post-container {
+  position: relative;
+  width: 800px;
+  max-width: 92%;
+  height: 600px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  gap: 30px;
+  padding: 28px;
+  box-sizing: border-box;
+  background-color: blue;
+  border-radius: 25px;
+  color: white;
+  font-family: Montserrat, sans-serif;
+}
+
+.post-close {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  border: none;
+  background: none;
+  color: #111;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.post-preview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.post-upload-button {
+  padding: 10px 22px;
+  border: 2px solid white;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.post-file-name {
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.post-Fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding-top: 30px;
+}
+
+.post-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  border-bottom: 1px solid white;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.post-field:focus-within {
+  box-shadow: 0 1px 0 white;
+}
+
+.post-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: white;
+  font: inherit;
+}
+.post-input::placeholder {
+  color: white;
+  opacity: 1;
+}
+
+.post-submit {
+  width: 70%;
+  margin: 30px auto 0;
+  padding: 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #1f1f4d;
+  color: white;
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}

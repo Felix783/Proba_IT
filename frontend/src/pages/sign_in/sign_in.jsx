@@ -1,7 +1,8 @@
 import "./sign_in.css";
 import InputPage from "../input/input.jsx";
-import { Link} from "react-router-dom";
+import { Link, useNavigate} from "react-router-dom";
 export default function SignInPage() {
+  const navigate = useNavigate();
   return (
     <div className="signin-container">
       <div className="title-wrapper">
@@ -11,8 +12,10 @@ export default function SignInPage() {
         <InputPage tip="email" holder="Email" />
         <InputPage tip="password" holder="Password" />
       </div>
-      <div className="botton-wrapper">
-        <div className="signin-button">Log in</div>
+     <div className="botton-wrapper">
+        <div className="signin-button" onClick={() => navigate("/profile")}>
+          Log in
+        </div>
       </div>
       <div className="Forgot-password-link">
         <p><Link to="/forgot-password">Forgot password?</Link></p>
