@@ -104,3 +104,37 @@
 .navbar-links a.active {
   border-color: white;           
 }
+
+
+.home-frame {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
+  pointer-events: none;
+}
+
+.home-banner {
+  padding: 24px 20px;
+  background-color: blue;
+  color: white;
+  text-align: center;
+  font-family: Montserrat, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.home-banner p {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.home-icons {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 100px;
+  object-fit: contain;
+}

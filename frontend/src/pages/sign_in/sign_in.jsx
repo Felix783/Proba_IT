@@ -17,9 +17,6 @@ export default function SignInPage() {
           Log in
         </div>
       </div>
-      <div className="Forgot-password-link">
-        <p><Link to="/forgot-password">Forgot password?</Link></p>
-      </div>
       <div className="signup-link">
         <p>No account? Press here to <Link to="/signup">sign Up</Link></p>
       </div>

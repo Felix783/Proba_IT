@@ -1,9 +1,42 @@
 import "./post_vlog.css";
+import { useState } from "react";
 
 export default function PostVlog({ onClose }) {
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setMessage("");
+    const form = event.currentTarget;
+    const values = new FormData(form);
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("http://localhost:6969/api/vlogs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          videoName: values.get("videoName"),
+          description: values.get("description"),
+          tags: values.get("tags"),
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) throw new Error(result.message || "Nu s-a putut salva vlogul.");
+      setMessage(result.message);
+      form.reset();
+    } catch (error) {
+      setMessage(error.message || "Nu s-a putut contacta serverul.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
-    <div className="post-container">
-      <button className="post-close" onClick={onClose}>✕</button>
+    <form className="post-container" onSubmit={handleSubmit}>
+      <button className="post-close" type="button" onClick={onClose}>✕</button>
 
       <div className="post-preview">
         <label className="post-upload-button">
@@ -15,18 +48,21 @@ export default function PostVlog({ onClose }) {
       <div className="post-Fields">
         <label className="post-field">
           Video name:
-          <input className="post-input" />
+          <input className="post-input" name="videoName" maxLength="100" required />
         </label>
         <label className="post-field">
           Description:
-          <input className="post-input" />
+          <input className="post-input" name="description" maxLength="1000" />
         </label>
         <label className="post-field">
           Tags:
-          <input className="post-input" />
+          <input className="post-input" name="tags" />
         </label>
-        <button className="post-submit">Post vlog</button>
+        {message && <p className="post-message" role="status">{message}</p>}
+        <button className="post-submit" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Saving..." : "Post vlog"}
+        </button>
       </div>
-    </div>
+    </form>
   );
 }

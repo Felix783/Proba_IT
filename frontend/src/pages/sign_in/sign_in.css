@@ -43,19 +43,6 @@
   font-size: 24px;
   cursor: pointer;
 }
-.Forgot-password-link {
-  text-align: center;
-  margin-top: 40px;
-  font-style: Bold;
-  color: white;
-  font-family: Montserrat, sans-serif;
-  font-weight: 700;
-  
-}
-.Forgot-password-link a {
-  color: white;
-}
-
 .signup-link {
   text-align: center;
   margin-top: 40px;

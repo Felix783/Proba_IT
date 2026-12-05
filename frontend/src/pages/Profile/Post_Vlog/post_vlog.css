@@ -104,3 +104,8 @@
   font-weight: 700;
   cursor: pointer;
 }
+
+.post-message {
+  margin: 0;
+  text-align: center;
+}
