@@ -8,17 +8,61 @@ function randomName() {
   const number = Math.floor(Math.random() * 9000) + 1000;
   return word + number;
 }
+function getSavedUser() {
+  try {
+    return JSON.parse(localStorage.getItem("user"));
+  } catch {
+    return null;
+  }
+}
 
 export default function ProfilePage() {
-  const [name, setName] = useState(randomName);
+  const [user, setUser] = useState(getSavedUser);
+  const [username, setUsername] = useState(() => getSavedUser()?.username || randomName());
   const [subscribers, setSubscribers] = useState(0);
   const [editing, setEditing] = useState(false);
   const [showPost, setShowPost] = useState(false);
+  const [message, setMessage] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
   const videos = [];
-  function toggleEdit() {
-    if (editing && name.trim() === "") setName(randomName());
-    setEditing(!editing);
+
+  async function saveProfile() {
+    const cleanUsername = username.trim();
+    if (!cleanUsername || cleanUsername.length > 20) {
+      setMessage("Numele trebuie sa aiba intre 1 si 20 de caractere.");
+      return;
+    }
+    if (!user?.id) {
+      setMessage("Autentifica-te din nou pentru a salva profilul.");
+      return;
+    }
+
+    setIsSaving(true);
+    setMessage("");
+    try {
+      const response = await fetch(`http://localhost:6969/api/users/${encodeURIComponent(user.id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: cleanUsername }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Nu s-a putut salva profilul.");
+      }
+
+      const updatedUser = { ...user, ...result.user };
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      setUser(updatedUser);
+      setUsername(updatedUser.username);
+      setEditing(false);
+    } catch (error) {
+      setMessage(error.message || "Nu s-a putut contacta serverul.");
+    } finally {
+      setIsSaving(false);
+    }
   }
+
   if (showPost) {
     return <PostVlog onClose={() => setShowPost(false)} />;
   }
@@ -31,12 +75,12 @@ export default function ProfilePage() {
           {editing ? (
             <input
               className="profile-input profile-name-input"
-              value={name}
+              value={username}
               maxLength={20}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => setUsername(e.target.value)}
             />
           ) : (
-            <h1 className="profile-name">{name}</h1>
+            <h1 className="profile-name">{username}</h1>
           )}
 
           <div className="profile-stats">
@@ -54,10 +98,18 @@ export default function ProfilePage() {
             ) : (
               <span>Subscribers : {subscribers}</span>
             )}
-            <button className="profile-button" onClick={toggleEdit}>
-              {editing ? "Save" : "Edit Profile"}
+            <button
+              className="profile-button"
+              onClick={editing ? saveProfile : () => {
+                setMessage("");
+                setEditing(true);
+              }}
+              disabled={isSaving}
+            >
+              {isSaving ? "Saving..." : editing ? "Save" : "Edit Profile"}
             </button>
           </div>
+          {message && <p className="profile-message" role="status">{message}</p>}
         </div>
       </div>
 

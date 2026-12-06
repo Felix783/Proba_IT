@@ -1,4 +1,5 @@
 import "./Signup.css";
+import "../input/input.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import personIcon from "../../../assets/person.png";
@@ -39,10 +40,10 @@ export default function SignUpPage() {
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(result.message || "Inregistrarea nu a reusit.");
-            }
-
-            navigate("/profile");
+            throw new Error(result.message || "Inregistrarea nu a reusit.");
+        }
+        localStorage.setItem("user", JSON.stringify(result.user));
+        navigate("/profile");
         } catch (error) {
             setMessage(error.message || "Nu s-a putut contacta serverul.");
         } finally {
