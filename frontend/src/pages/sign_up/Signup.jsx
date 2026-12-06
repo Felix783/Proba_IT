@@ -32,6 +32,7 @@ export default function SignUpPage() {
                     name: values.get("name"),
                     email: values.get("email"),
                     phone: values.get("phone"),
+                    //passwordhash: await bcrypt.hash(password, 10),
                     password,
                 }),
             });

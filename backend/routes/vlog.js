@@ -5,7 +5,7 @@ const router = Router()
 const Vlog = mongoose.model("Vlog", new mongoose.Schema({
   videoName: { type: String, required: true, trim: true },
   description: { type: String, trim: true },
-  tags: { type: String, trim: true },
+  tags: { type: String, required: true, trim: true },
 }))
 
 router.post("/", async (req, res) => {
@@ -14,9 +14,9 @@ router.post("/", async (req, res) => {
   if (
     typeof videoName !== "string" || !videoName.trim() ||
     typeof description !== "string" ||
-    typeof tags !== "string"
+    typeof tags !== "string" || !tags.trim()
   ) {
-    return res.status(400).json({ message: "Completeaza numele vlogului." })
+    return res.status(400).json({ message: "Completeaza toate campurile." })
   }
 
   try {

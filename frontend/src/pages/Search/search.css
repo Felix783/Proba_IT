@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+.search-container {
+  width: 1200px;
+  max-width: 94%;
+  height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  color: white;
+  font-family: Montserrat, sans-serif;
+}
+
+
+.search-bar {
+  width: 540px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  box-sizing: border-box;
+  border: 2px rgb(61, 61, 61);
+  border-radius: 999px;
+  background-color: #d9d9d9;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: solid rgb(61, 61, 61);
+  font: inherit;
+  font-size: 22px;
+}
+
+.search-bar button {
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.search-columns {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  gap: 30px;
+}
+
+.search-main,
+.search-liked {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-sizing: border-box;
+  border-radius: 25px;
+}
+
+.search-main {
+  flex: 2.2;
+  padding: 24px 40px;
+  background-color: blue;
+}
+
+.search-liked {
+  flex: 1;
+  padding: 20px 28px;
+  background-color: #0a4a7a;
+}
+
+.search-main h1 {
+  margin: 10px 0 20px;
+  text-align: center;
+  font-size: 36px;
+}
+
+.search-liked h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 26px;
+}
+
+.search-filters {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 32px;
+  border: none;
+  border-radius: 16px;
+  background-color: rgba(68, 66, 66, 1);
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-filter-icon {
+  width: 60px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.search-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-content: start;
+  gap: 30px;
+  padding-top: 20px;
+  overflow-y: auto;
+}
+
+.search-liked-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  overflow-y: auto;
+}
+
+
+.search-card-thumb {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: white;
+  color: rgb(121, 121, 121);
+  font-size: 40px;
+}
+
+.search-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.search-card-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.search-card-likes {
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.search-card-views {
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.search-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.search-card-tag {
+  padding: 2px 16px;
+  border-radius: 999px;
+  background-color: rgba(40, 40, 40, 0);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.search-liked .search-card-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.search-liked .search-card-likes {
+  font-size: 18px;
+}

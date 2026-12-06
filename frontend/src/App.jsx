@@ -5,6 +5,7 @@ import icons from '../assets/icons.png'
 import SignInPage from './pages/sign_in/sign_in.jsx'
 import SignUpPage from './pages/sign_up/Signup.jsx'
 import ProfilePage from './pages/Profile/profil.jsx'
+import SearchPage from './pages/Search/search.jsx'      
 import { Link, Routes, Route, useLocation } from "react-router-dom";
 
 function App() {
@@ -31,11 +32,12 @@ function App() {
       <div className="app-shell">
   <div className="background-section background-one">
     {isHome && <img src={frame} className="home-frame" alt="" />}
-    <main className="page-layer">
+    <main className="page-layer">o
       <Routes>
         <Route path="/signin" element={<SignInPage />} />
         <Route path="/signup" element={<SignUpPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/search" element= {<SearchPage />}/>
       </Routes>
     </main>
   </div>
