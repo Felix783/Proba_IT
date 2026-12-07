@@ -115,6 +115,11 @@
   overflow-y: auto;
 }
 
+.search-message {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
 .search-liked-list {
   flex: 1;
   display: flex;

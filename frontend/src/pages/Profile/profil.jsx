@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./profil.css";
 import PostVlog from "./post_vlog/post_vlog.jsx";
+import { getSavedUser, saveUser } from "../../authentificator.js";
 
 function randomName() {
   const words = ["Pixel", "Turbo", "Nova", "Byte", "Cosmic", "Ninja", "Echo", "Vortex"];
@@ -8,14 +9,6 @@ function randomName() {
   const number = Math.floor(Math.random() * 9000) + 1000;
   return word + number;
 }
-function getSavedUser() {
-  try {
-    return JSON.parse(localStorage.getItem("user"));
-  } catch {
-    return null;
-  }
-}
-
 export default function ProfilePage() {
   const [user, setUser] = useState(getSavedUser);
   const [username, setUsername] = useState(() => getSavedUser()?.username || randomName());
@@ -24,7 +17,44 @@ export default function ProfilePage() {
   const [showPost, setShowPost] = useState(false);
   const [message, setMessage] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-  const videos = [];
+  const [videos, setVideos] = useState([]);
+  const [vlogsMessage, setVlogsMessage] = useState("");
+  const [isLoadingVlogs, setIsLoadingVlogs] = useState(Boolean(user?.id));
+
+  useEffect(() => {
+    if (showPost || !user?.id) return;
+
+    let isCurrent = true;
+    fetch(`http://localhost:6969/api/vlogs?owner=${encodeURIComponent(user.id)}`)
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || "Nu s-au putut incarca vlogurile.");
+        }
+        return data;
+      })
+      .then((data) => {
+        if (isCurrent) setVideos(Array.isArray(data) ? data : []);
+      })
+      .catch((error) => {
+        if (!isCurrent) return;
+        setVideos([]);
+        setVlogsMessage(error.message || "Nu s-au putut incarca vlogurile.");
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoadingVlogs(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [showPost, user?.id]);
+
+  function closePost() {
+    setVlogsMessage("");
+    setIsLoadingVlogs(true);
+    setShowPost(false);
+  }
 
   async function saveProfile() {
     const cleanUsername = username.trim();
@@ -52,7 +82,7 @@ export default function ProfilePage() {
       }
 
       const updatedUser = { ...user, ...result.user };
-      localStorage.setItem("user", JSON.stringify(updatedUser));
+      saveUser(updatedUser);
       setUser(updatedUser);
       setUsername(updatedUser.username);
       setEditing(false);
@@ -64,7 +94,7 @@ export default function ProfilePage() {
   }
 
   if (showPost) {
-    return <PostVlog onClose={() => setShowPost(false)} />;
+    return <PostVlog onClose={closePost} />;
   }
 
   return (
@@ -120,6 +150,8 @@ export default function ProfilePage() {
       </div>
 
       <div className="profile-videos">
+        {isLoadingVlogs && <p className="profile-message">Se incarca vlogurile...</p>}
+        {!isLoadingVlogs && vlogsMessage && <p className="profile-message" role="status">{vlogsMessage}</p>}
         {videos.map((video) => (
           <div className="profile-video" key={video.id}>
             <div className="profile-video-thumb">▷</div>

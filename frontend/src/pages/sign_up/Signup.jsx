@@ -2,6 +2,7 @@ import "./Signup.css";
 import "../input/input.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { saveUser } from "../../authentificator.js";
 import personIcon from "../../../assets/person.png";
 import mailIcon from "../../../assets/mail.png";
 import phoneIcon from "../../../assets/phone.png";
@@ -42,7 +43,7 @@ export default function SignUpPage() {
             if (!response.ok) {
             throw new Error(result.message || "Inregistrarea nu a reusit.");
         }
-        localStorage.setItem("user", JSON.stringify(result.user));
+        saveUser(result.user);
         navigate("/profile");
         } catch (error) {
             setMessage(error.message || "Nu s-a putut contacta serverul.");

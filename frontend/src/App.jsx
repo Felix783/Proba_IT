@@ -7,10 +7,13 @@ import SignUpPage from './pages/sign_up/Signup.jsx'
 import ProfilePage from './pages/Profile/profil.jsx'
 import SearchPage from './pages/Search/search.jsx'      
 import { Link, Routes, Route, useLocation } from "react-router-dom";
+import { getSavedUser } from "./authentificator.js";
 
 function App() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  const user = getSavedUser();
+  const accountPath = user?.id ? "/profile" : "/signin";
 
   return (
     <>
@@ -24,7 +27,9 @@ function App() {
 
        <div className="navbar-links">
       <Link to="/search" className={pathname === "/search" ? "active" : ""}>Search</Link>
-      <Link to="/signin" className={pathname === "/signin" ? "active" : ""}>Login</Link>
+       <Link to={accountPath} className={pathname === accountPath ? "active" : ""}>
+         {user?.id ? "Profile" : "Login"}
+       </Link>
       <Link to="/signup" className={pathname === "/signup" ? "active" : ""}>Register</Link>
       </div>
       </nav> 
@@ -32,7 +37,7 @@ function App() {
       <div className="app-shell">
   <div className="background-section background-one">
     {isHome && <img src={frame} className="home-frame" alt="" />}
-    <main className="page-layer">o
+    <main className="page-layer">
       <Routes>
         <Route path="/signin" element={<SignInPage />} />
         <Route path="/signup" element={<SignUpPage />} />

@@ -2,6 +2,7 @@ import "./sign_in.css";
 import "../input/input.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { saveUser } from "../../authentificator.js";
 import mailIcon from "../../../assets/mail.png";
 import lockIcon from "../../../assets/lock.png";
 
@@ -31,7 +32,7 @@ export default function SignInPage() {
          throw new Error(result.message || "Autentificarea nu a reusit.");
     }
 
-      localStorage.setItem("user", JSON.stringify(result.user));
+      saveUser(result.user);
       navigate("/profile");
     } catch (error) {
       setMessage(
